@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blockchain Technologies — 100 Question Bank | AL-802</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: #f5f6fa;
+    color: #1a1a2e;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    color: #fff;
+    padding: 36px 24px 28px;
+    text-align: center;
+  }
+  .header h1 { font-size: 26px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 6px; }
+  .header p  { font-size: 14px; opacity: 0.7; }
+  .badge-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+  .badge {
+    font-size: 11px; font-weight: 600; padding: 4px 12px;
+    border-radius: 20px; border: 1px solid rgba(255,255,255,0.25);
+    color: #fff; background: rgba(255,255,255,0.1);
+    letter-spacing: 0.3px;
+  }
+
+  /* CONTROLS */
+  .controls {
+    background: #fff;
+    padding: 16px 20px;
+    border-bottom: 1px solid #e4e6f0;
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .controls-inner { max-width: 860px; margin: 0 auto; }
+  .filter-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+  .filter-label { font-size: 11px; font-weight: 600; color: #888; text-transform: uppercase; letter-spacing: 0.5px; margin-right: 4px; white-space: nowrap; }
+
+  .pill {
+    font-size: 12px; padding: 5px 13px; border-radius: 20px; cursor: pointer;
+    border: 1px solid #dde0ea; background: #fff; color: #555;
+    transition: all 0.15s; font-weight: 500; white-space: nowrap;
+  }
+  .pill:hover { border-color: #aaa; }
+  .pill.active { color: #fff; border-color: transparent; }
+
+  .pill-u1.active { background: #185FA5; }
+  .pill-u2.active { background: #0F6E56; }
+  .pill-u3.active { background: #534AB7; }
+  .pill-u4.active { background: #BA7517; }
+  .pill-u5.active { background: #993C1D; }
+  .pill-all.active { background: #302b63; }
+  .pill-concept.active    { background: #185FA5; }
+  .pill-application.active { background: #0F6E56; }
+  .pill-analysis.active   { background: #534AB7; }
+  .pill-type-all.active   { background: #444; }
+
+  .search-wrap { position: relative; flex: 1; min-width: 200px; }
+  .search-wrap input {
+    width: 100%; padding: 7px 12px 7px 34px;
+    border: 1px solid #dde0ea; border-radius: 20px;
+    font-size: 13px; color: #333; outline: none;
+    transition: border-color 0.15s;
+  }
+  .search-wrap input:focus { border-color: #302b63; }
+  .search-icon {
+    position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+    color: #aaa; font-size: 15px; pointer-events: none;
+  }
+
+  /* STATS BAR */
+  .stats-bar { max-width: 860px; margin: 0 auto; padding: 12px 20px 4px; }
+  .stats-text { font-size: 13px; color: #888; }
+  .stats-text span { font-weight: 600; color: #302b63; }
+
+  /* UNIT SECTIONS */
+  .main { max-width: 860px; margin: 0 auto; padding: 8px 20px 40px; }
+
+  .unit-header {
+    display: flex; align-items: center; gap: 10px;
+    margin: 20px 0 10px; padding: 10px 14px;
+    border-radius: 10px; border-left: 4px solid;
+  }
+  .unit-header .unit-icon {
+    width: 34px; height: 34px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 13px; color: #fff; flex-shrink: 0;
+  }
+  .unit-header h2 { font-size: 15px; font-weight: 600; }
+  .unit-header p  { font-size: 12px; opacity: 0.75; margin-top: 1px; }
+  .unit-header .q-count {
+    margin-left: auto; font-size: 12px; font-weight: 600;
+    padding: 3px 10px; border-radius: 12px; color: #fff;
+  }
+
+  /* QUESTION CARD */
+  .q-card {
+    background: #fff; border-radius: 10px; margin-bottom: 8px;
+    border: 1px solid #e8eaf2; overflow: hidden;
+    transition: box-shadow 0.15s, border-color 0.15s;
+  }
+  .q-card:hover { box-shadow: 0 2px 12px rgba(0,0,0,0.07); border-color: #d0d3e8; }
+
+  .q-head {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 12px 14px; cursor: pointer; user-select: none;
+  }
+  .q-num {
+    width: 30px; height: 30px; border-radius: 7px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700; margin-top: 2px;
+  }
+  .q-body { flex: 1; }
+  .q-tags { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 6px; }
+  .tag {
+    font-size: 10px; font-weight: 600; padding: 2px 8px;
+    border-radius: 4px; letter-spacing: 0.2px; text-transform: uppercase;
+  }
+  .q-text { font-size: 14px; line-height: 1.6; color: #2a2a3e; }
+  .q-chevron {
+    font-size: 18px; color: #bbb; flex-shrink: 0; margin-top: 4px;
+    transition: transform 0.2s;
+  }
+  .q-card.open .q-chevron { transform: rotate(180deg); }
+
+  .q-detail {
+    display: none; border-top: 1px solid #f0f2f8;
+    padding: 10px 14px 12px 54px; background: #fafbff;
+    font-size: 13px; line-height: 1.65; color: #666;
+  }
+  .q-card.open .q-detail { display: block; }
+  .q-detail strong { font-weight: 600; }
+
+  /* No results */
+  .no-results {
+    text-align: center; padding: 60px 20px;
+    color: #999; font-size: 14px;
+  }
+  .no-results .emoji { font-size: 40px; margin-bottom: 12px; }
+
+  /* Google AI search button */
+  .google-ai-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #fff; color: #1a73e8;
+    border: 1px solid #dadce0; border-radius: 20px;
+    padding: 6px 14px; font-size: 12px; font-weight: 600;
+    cursor: pointer; text-decoration: none;
+    transition: background 0.15s, box-shadow 0.15s;
+    margin-top: 10px; white-space: nowrap;
+  }
+  .google-ai-btn:hover {
+    background: #f0f4ff; box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+    border-color: #1a73e8;
+  }
+  .google-ai-btn .g-icon { font-size: 14px; }
+  .google-ai-btn .ai-badge {
+    background: linear-gradient(90deg, #4285f4, #0f9d58, #f4b400, #db4437);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text; font-weight: 700; font-size: 11px;
+  }
+
+  /* Print button */
+  .print-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #302b63; color: #fff; border: none;
+    padding: 8px 18px; border-radius: 20px; font-size: 13px;
+    cursor: pointer; font-weight: 600; margin-top: 12px;
+    transition: background 0.15s;
+  }
+  .print-btn:hover { background: #534AB7; }
+
+  /* UNIT color classes */
+  .u1 { color: #185FA5; background: #E6F1FB; border-color: #185FA5; }
+  .u2 { color: #0F6E56; background: #E1F5EE; border-color: #0F6E56; }
+  .u3 { color: #534AB7; background: #EEEDFE; border-color: #534AB7; }
+  .u4 { color: #BA7517; background: #FAEEDA; border-color: #BA7517; }
+  .u5 { color: #993C1D; background: #FAECE7; border-color: #993C1D; }
+
+  .t-concept     { background: #E6F1FB; color: #185FA5; }
+  .t-application { background: #E1F5EE; color: #0F6E56; }
+  .t-analysis    { background: #EEEDFE; color: #534AB7; }
+
+  .footer {
+    text-align: center; padding: 24px; font-size: 12px; color: #aaa;
+    border-top: 1px solid #e8eaf2; background: #fff; margin-top: 20px;
+  }
+
+  @media print {
+    .controls, .print-btn { display: none !important; }
+    .q-detail { display: block !important; }
+    body { background: #fff; }
+    .header { background: #302b63 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
+  @media (max-width: 600px) {
+    .header h1 { font-size: 20px; }
+    .main { padding: 8px 12px 40px; }
+    .q-text { font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Blockchain Technologies — Question Bank</h1>
+  <p>AL-802 (A) &nbsp;·&nbsp; B.Tech. VIII Semester &nbsp;·&nbsp; Examination Pattern: May 2024</p>
+  <div class="badge-row">
+    <span class="badge">100 Questions</span>
+    <span class="badge">5 Units</span>
+    <span class="badge">Concept · Application · Analysis</span>
+    <span class="badge">14-Mark Descriptive Format</span>
+  </div>
+  <button class="print-btn" onclick="window.print()">🖨️ Print / Save as PDF</button>
+</div>
+
+<div class="controls">
+  <div class="controls-inner">
+    <div class="filter-row">
+      <span class="filter-label">Unit</span>
+      <button class="pill pill-all active" data-unit="0" onclick="filterUnit(0, this)">All (100)</button>
+      <button class="pill pill-u1"         data-unit="1" onclick="filterUnit(1, this)">Unit I (20)</button>
+      <button class="pill pill-u2"         data-unit="2" onclick="filterUnit(2, this)">Unit II (20)</button>
+      <button class="pill pill-u3"         data-unit="3" onclick="filterUnit(3, this)">Unit III (20)</button>
+      <button class="pill pill-u4"         data-unit="4" onclick="filterUnit(4, this)">Unit IV (20)</button>
+      <button class="pill pill-u5"         data-unit="5" onclick="filterUnit(5, this)">Unit V (20)</button>
+    </div>
+    <div class="filter-row">
+      <span class="filter-label">Type</span>
+      <button class="pill pill-type-all active"  data-type="all"         onclick="filterType('all', this)">All Types</button>
+      <button class="pill pill-concept"          data-type="concept"     onclick="filterType('concept', this)">Concept</button>
+      <button class="pill pill-application"      data-type="application" onclick="filterType('application', this)">Application</button>
+      <button class="pill pill-analysis"         data-type="analysis"    onclick="filterType('analysis', this)">Analysis</button>
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchBox" placeholder="Search questions…" oninput="filterSearch(this.value)">
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="stats-bar">
+  <p class="stats-text">Showing <span id="visCount">100</span> questions</p>
+</div>
+
+<div class="main" id="main"></div>
+
+<div class="footer">
+  Based on AL-802 (A) B.Tech. VIII Semester Examination, May 2024 &nbsp;·&nbsp; Blockchain Technologies &nbsp;·&nbsp; All questions are original and suitable for 14-mark descriptive answers.
+</div>
+
+<script>
+const units = [
+  { id:1, label:"Unit I",   title:"Introduction & Crypto Primitives", color:"#185FA5", bg:"#E6F1FB", cls:"u1" },
+  { id:2, label:"Unit II",  title:"Bitcoin & Consensus",              color:"#0F6E56", bg:"#E1F5EE", cls:"u2" },
+  { id:3, label:"Unit III", title:"Permissioned Blockchain",          color:"#534AB7", bg:"#EEEDFE", cls:"u3" },
+  { id:4, label:"Unit IV",  title:"Enterprise Applications",          color:"#BA7517", bg:"#FAEEDA", cls:"u4" },
+  { id:5, label:"Unit V",   title:"Blockchain Development",           color:"#993C1D", bg:"#FAECE7", cls:"u5" },
+];
+
+const questions = [
+  // ── UNIT I ──────────────────────────────────────────────────────
+  {id:1,  u:1, t:"Concept",     q:"What is a blockchain and how does it differ from a traditional centralized database? Discuss its core properties."},
+  {id:2,  u:1, t:"Concept",     q:"Explain the concept of a public ledger and how it ensures transparency and trust in financial transactions without a central authority."},
+  {id:3,  u:1, t:"Application", q:"Differentiate between public and private blockchains with respect to access control, consensus mechanisms, and typical use cases."},
+  {id:4,  u:1, t:"Concept",     q:"What are smart contracts? Explain their key characteristics and provide two real-world industry applications."},
+  {id:5,  u:1, t:"Concept",     q:"Describe the structure of a block in a blockchain. What fields does it typically contain and what is the role of each field?"},
+  {id:6,  u:1, t:"Concept",     q:"What is the concept of distributed consensus? Why is achieving consensus in a decentralized system considered a hard problem?"},
+  {id:7,  u:1, t:"Concept",     q:"Explain the permissioned model of blockchain. How does it differ from a permissionless model, and when is it preferred?"},
+  {id:8,  u:1, t:"Concept",     q:"What is a cryptographic hash function? State and explain its five essential properties with examples."},
+  {id:9,  u:1, t:"Application", q:"What is a hash pointer? How does it differ from a regular pointer, and why is it important in blockchain data structures?"},
+  {id:10, u:1, t:"Application", q:"Explain the structure of a Merkle tree and describe its role in ensuring efficient and tamper-proof data verification in blockchain."},
+  {id:11, u:1, t:"Concept",     q:"What is a digital signature? How does it provide authentication, non-repudiation, and integrity in blockchain transactions?"},
+  {id:12, u:1, t:"Concept",     q:"Describe public key cryptography. How are public and private keys used together to secure blockchain transactions?"},
+  {id:13, u:1, t:"Application", q:"Design a basic cryptocurrency using the cryptographic primitives discussed (hash functions, digital signatures, public key cryptography). Explain each component's role."},
+  {id:14, u:1, t:"Analysis",    q:"What are the key security aspects of blockchain technology? Identify three potential attack vectors and how the blockchain architecture mitigates them."},
+  {id:15, u:1, t:"Analysis",    q:"How does the concept of 'block within a block' contribute to the hierarchical structure of certain blockchain implementations? Explain with an example."},
+  {id:16, u:1, t:"Concept",     q:"Explain the relationship between Bitcoin and blockchain. Is blockchain limited to cryptocurrency? Justify your answer."},
+  {id:17, u:1, t:"Application", q:"Trace the flow of a blockchain transaction from initiation to confirmation. What cryptographic operations are performed at each step?"},
+  {id:18, u:1, t:"Analysis",    q:"Why is immutability considered one of the strongest features of blockchain? How does the chaining of hash pointers enforce immutability?"},
+  {id:19, u:1, t:"Concept",     q:"What is the significance of the genesis block in a blockchain? What unique properties does it have compared to other blocks?"},
+  {id:20, u:1, t:"Analysis",    q:"Compare SHA-256 and SHA-3 as cryptographic hash functions. Which is used in Bitcoin mining and why?"},
+  // ── UNIT II ─────────────────────────────────────────────────────
+  {id:21, u:2, t:"Concept",     q:"Explain how new bitcoins are created in the Bitcoin network. What is the role of mining in coin creation and what limits the total supply?"},
+  {id:22, u:2, t:"Application", q:"What is the double spending problem? How does the Bitcoin blockchain solve it without relying on a trusted third party?"},
+  {id:23, u:2, t:"Concept",     q:"Describe Bitcoin Script. What type of programming language is it, and what are its capabilities and limitations?"},
+  {id:24, u:2, t:"Concept",     q:"What is the Bitcoin peer-to-peer (P2P) network? How does it facilitate the broadcasting and propagation of transactions across nodes?"},
+  {id:25, u:2, t:"Application", q:"Explain the lifecycle of a transaction in the Bitcoin network — from creation by the sender to inclusion in a confirmed block."},
+  {id:26, u:2, t:"Concept",     q:"What is block mining? Describe the computational process miners follow to find a valid block hash."},
+  {id:27, u:2, t:"Application", q:"Explain block propagation and block relay mechanisms in the Bitcoin network. What is compact block relay and why was it introduced?"},
+  {id:28, u:2, t:"Concept",     q:"How is distributed consensus achieved in open blockchain environments where participants are anonymous and untrusted?"},
+  {id:29, u:2, t:"Concept",     q:"Explain the Bitcoin consensus mechanism in detail. What role does the longest chain rule play in resolving forks?"},
+  {id:30, u:2, t:"Concept",     q:"What is Proof of Work (PoW)? Provide a basic introduction covering the puzzle, difficulty target, and nonce adjustment."},
+  {id:31, u:2, t:"Application", q:"Explain HashCash Proof of Work. How was it originally designed and how was it adapted for use in Bitcoin?"},
+  {id:32, u:2, t:"Application", q:"Describe the Bitcoin PoW algorithm in detail. What is the role of SHA-256 double hashing in the mining process?"},
+  {id:33, u:2, t:"Analysis",    q:"Identify and explain three major attacks on Proof of Work systems. How does the Bitcoin network defend against each?"},
+  {id:34, u:2, t:"Analysis",    q:"What is the monopoly problem in Bitcoin mining? How does miner centralization threaten the decentralization principle of Bitcoin?"},
+  {id:35, u:2, t:"Concept",     q:"What is Proof of Stake (PoS)? How does it select block validators and how does it differ from PoW in terms of energy consumption and security?"},
+  {id:36, u:2, t:"Concept",     q:"Explain Proof of Burn as a consensus mechanism. What is its rationale, and what are its drawbacks compared to PoW and PoS?"},
+  {id:37, u:2, t:"Concept",     q:"What is Proof of Elapsed Time (PoET)? In what blockchain platform is it used, and what hardware feature does it depend on?"},
+  {id:38, u:2, t:"Application", q:"Describe the daily life of a Bitcoin miner — from monitoring the mempool to submitting a block. What determines a miner's profitability?"},
+  {id:39, u:2, t:"Application", q:"What is mining difficulty and how does the Bitcoin network automatically adjust it? What is the target block time and adjustment interval?"},
+  {id:40, u:2, t:"Application", q:"Explain the concept of a mining pool. How does it work, how are rewards distributed, and what are its implications for network decentralization?"},
+  // ── UNIT III ────────────────────────────────────────────────────
+  {id:41, u:3, t:"Concept",     q:"What is a permissioned blockchain? Explain the permissioned model and describe three enterprise use cases where it is preferred over public blockchain."},
+  {id:42, u:3, t:"Analysis",    q:"What are the key design issues for implementing a permissioned blockchain? Discuss challenges related to identity management, access control, and governance."},
+  {id:43, u:3, t:"Application", q:"How are smart contracts executed in a permissioned blockchain environment? What is the role of endorsing peers and orderers in Hyperledger Fabric?"},
+  {id:44, u:3, t:"Concept",     q:"What is state machine replication? How is it used in permissioned blockchains to maintain consistency across distributed nodes?"},
+  {id:45, u:3, t:"Concept",     q:"How does consensus in a closed (permissioned) environment differ from consensus in an open environment like Bitcoin? Compare their assumptions and guarantees."},
+  {id:46, u:3, t:"Concept",     q:"Explain the Paxos algorithm. What problem does it solve, what are its phases, and what limitations does it have in real-world deployments?"},
+  {id:47, u:3, t:"Concept",     q:"Describe the RAFT consensus algorithm. How does leader election and log replication work in RAFT? Compare it with Paxos in terms of understandability."},
+  {id:48, u:3, t:"Concept",     q:"What is the Byzantine Generals Problem? State the problem formally and explain its significance to distributed systems and blockchain."},
+  {id:49, u:3, t:"Application", q:"What is a Byzantine fault tolerant (BFT) system? How many faulty nodes can a BFT system tolerate, and why is this threshold n = 3f+1?"},
+  {id:50, u:3, t:"Application", q:"Explain the Lamport-Shostak-Pease BFT algorithm. Describe its message-passing rounds and how it reaches agreement despite Byzantine faults."},
+  {id:51, u:3, t:"Application", q:"What is BFT over asynchronous systems? Why is achieving Byzantine fault tolerance in fully asynchronous networks considered fundamentally harder?"},
+  {id:52, u:3, t:"Analysis",    q:"State the FLP Impossibility theorem. What does it imply for consensus protocols in permissioned blockchains, and how do real systems work around it?"},
+  {id:53, u:3, t:"Analysis",    q:"Compare PBFT (Practical Byzantine Fault Tolerance) and RAFT consensus protocols across dimensions: fault tolerance, performance, and use cases."},
+  {id:54, u:3, t:"Concept",     q:"What is the difference between crash fault tolerance (CFT) and Byzantine fault tolerance (BFT)? Which type of consensus does Hyperledger Fabric use and why?"},
+  {id:55, u:3, t:"Application", q:"How does a permissioned blockchain ensure privacy among participants? What mechanisms like channels, private data, and zero-knowledge proofs can be used?"},
+  {id:56, u:3, t:"Analysis",    q:"Analyze the trade-offs between consistency, availability, and partition tolerance (CAP theorem) in the context of permissioned blockchain consensus."},
+  {id:57, u:3, t:"Concept",     q:"What is the role of an orderer node in Hyperledger Fabric? How does it contribute to consensus and transaction ordering?"},
+  {id:58, u:3, t:"Application", q:"Describe how a multi-signature scheme can be used to enforce governance policies in a permissioned blockchain network."},
+  {id:59, u:3, t:"Analysis",    q:"What are the performance bottlenecks in BFT-based consensus for permissioned blockchains? How do modern protocols like HotStuff address them?"},
+  {id:60, u:3, t:"Concept",     q:"Explain the concept of finality in blockchain consensus. How does finality in permissioned blockchains differ from probabilistic finality in Bitcoin?"},
+  // ── UNIT IV ─────────────────────────────────────────────────────
+  {id:61, u:4, t:"Application", q:"How can blockchain technology be applied to cross-border payments? What inefficiencies of the traditional SWIFT system does it address?"},
+  {id:62, u:4, t:"Application", q:"What is KYC (Know Your Customer)? How can a blockchain-based KYC system reduce duplication of effort and improve data security across financial institutions?"},
+  {id:63, u:4, t:"Application", q:"Explain how blockchain can be used to enhance food security. Describe a real-world supply chain traceability system like IBM Food Trust."},
+  {id:64, u:4, t:"Application", q:"How can mortgage processes be streamlined using blockchain technology? What are the pain points in traditional mortgage systems that blockchain addresses?"},
+  {id:65, u:4, t:"Application", q:"What is blockchain-enabled trade finance? How does it reduce fraud, delays, and paperwork in international trade transactions?"},
+  {id:66, u:4, t:"Application", q:"Describe the WeTrade trade finance network. What blockchain platform does it use, and what financial services does it provide to its members?"},
+  {id:67, u:4, t:"Application", q:"What is Supply Chain Financing (SCF)? How does blockchain provide lenders with reliable data to offer faster and cheaper financing to suppliers?"},
+  {id:68, u:4, t:"Application", q:"How can blockchain technology be used to create and manage digital identities? What advantages does it offer over centralized identity management systems?"},
+  {id:69, u:4, t:"Analysis",    q:"Analyze the potential impact of blockchain technology on international trade and global supply chains. What barriers prevent widespread adoption?"},
+  {id:70, u:4, t:"Analysis",    q:"Compare a traditional letter of credit process with a blockchain-based equivalent. How does the automation of documentary trade improve efficiency and reduce risk?"},
+  {id:71, u:4, t:"Application", q:"How does a decentralized identity on blockchain give individuals control over their personal data? Explain the concept of self-sovereign identity (SSI)."},
+  {id:72, u:4, t:"Application", q:"What are the key components of a blockchain-based KYC process and why is it important for anti-money laundering (AML) compliance in financial institutions?"},
+  {id:73, u:4, t:"Analysis",    q:"Evaluate the use of blockchain in healthcare supply chains. How can it prevent counterfeit drugs and improve patient safety?"},
+  {id:74, u:4, t:"Application", q:"What role does an oracle play in connecting blockchain smart contracts with real-world data in enterprise applications? Give two examples."},
+  {id:75, u:4, t:"Analysis",    q:"Critically examine the use of blockchain for land registry and property ownership. What challenges exist for large-scale government adoption?"},
+  {id:76, u:4, t:"Application", q:"How can tokenization of real-world assets (e.g., real estate, bonds) using blockchain improve liquidity and accessibility of investment markets?"},
+  {id:77, u:4, t:"Application", q:"Describe a blockchain-based voting system. How does it ensure vote integrity, anonymity, and auditability compared to traditional electronic voting?"},
+  {id:78, u:4, t:"Analysis",    q:"What are the regulatory and legal challenges facing enterprise blockchain adoption, particularly in cross-border financial applications?"},
+  {id:79, u:4, t:"Application", q:"How does blockchain enable transparent and auditable carbon credit trading? Explain with reference to a specific application."},
+  {id:80, u:4, t:"Analysis",    q:"Examine how blockchain can solve the 'last mile' visibility problem in supply chain management. What data is recorded on-chain and what remains off-chain?"},
+  // ── UNIT V ──────────────────────────────────────────────────────
+  {id:81, u:5, t:"Concept",     q:"Describe the architecture of Hyperledger Fabric. Identify its core components (peers, orderers, CA, channels) and explain how they interact during a transaction."},
+  {id:82, u:5, t:"Concept",     q:"How are identities managed in Hyperledger Fabric? What is the Membership Service Provider (MSP) and what role does it play in access control?"},
+  {id:83, u:5, t:"Concept",     q:"Explain policies in Hyperledger Fabric. What is a signature policy and an ImplicitMeta policy? How are they used to govern the network?"},
+  {id:84, u:5, t:"Application", q:"What is a channel in Hyperledger Fabric? How does it provide data isolation between different subsets of participants in the network?"},
+  {id:85, u:5, t:"Application", q:"Describe the transaction validation flow in Hyperledger Fabric — from client proposal to ledger commit. What checks are performed at each step?"},
+  {id:86, u:5, t:"Application", q:"Write a simple Hyperledger Fabric chaincode (smart contract) in Go or JavaScript that creates, reads, and updates an asset on the ledger."},
+  {id:87, u:5, t:"Application", q:"Explain how to write a smart contract using Ethereum and Solidity. Provide a simple contract example and explain its key components: state variables, functions, and events."},
+  {id:88, u:5, t:"Concept",     q:"What is Ripple (XRP Ledger)? How does it achieve consensus using the Ripple Protocol Consensus Algorithm (RPCA), and how does it differ from Bitcoin?"},
+  {id:89, u:5, t:"Concept",     q:"What is Corda? How does it differ from both public blockchains and Hyperledger Fabric in its data model, consensus approach, and privacy guarantees?"},
+  {id:90, u:5, t:"Analysis",    q:"Compare Hyperledger Fabric and Ethereum as platforms for enterprise smart contract development. Discuss differences in consensus, privacy, and programming model."},
+  {id:91, u:5, t:"Application", q:"How does Hyperledger Fabric achieve modularity and scalability in its architecture? Explain the significance of pluggable consensus and modular MSP."},
+  {id:92, u:5, t:"Application", q:"What is a Hyperledger Fabric network topology? Describe how organizations, peers, orderers, and channels are configured in a multi-organization network."},
+  {id:93, u:5, t:"Application", q:"How does access control work in Hyperledger Fabric chaincode? Explain how the client's identity certificate attributes can be used to enforce role-based permissions."},
+  {id:94, u:5, t:"Application", q:"What is the Ethereum Virtual Machine (EVM)? Explain how it executes smart contract bytecode and what gas is used for in transaction processing."},
+  {id:95, u:5, t:"Application", q:"Describe the process of deploying a smart contract on the Ethereum network. What tools (Truffle, Hardhat, Remix) are commonly used and what steps are involved?"},
+  {id:96, u:5, t:"Concept",     q:"What are Corda flows? How do they enable point-to-point communication between participants for executing multi-step business transactions on Corda?"},
+  {id:97, u:5, t:"Analysis",    q:"Compare Ripple and Corda as enterprise blockchain platforms. Discuss their target use cases, consensus mechanisms, and key architectural differences."},
+  {id:98, u:5, t:"Application", q:"How does Hyperledger Fabric handle private data collections? Explain how sensitive transaction data can be shared only with authorized participants."},
+  {id:99, u:5, t:"Analysis",    q:"What are the key challenges in developing and deploying production-grade smart contracts? Discuss issues of security vulnerabilities, upgradability, and testing."},
+  {id:100,u:5, t:"Analysis",    q:"Write short notes on: (a) Hyperledger Fabric vs Ethereum — a developer's perspective, (b) Ripple's role in cross-border payments, and (c) Corda's notary service and its role in preventing double-spending."},
+];
+
+const typeClass = { Concept:"t-concept", Application:"t-application", Analysis:"t-analysis" };
+
+let activeUnit = 0, activeType = "all", searchTerm = "";
+
+function getUnit(id) { return units.find(u => u.id === id); }
+
+function render() {
+  const main = document.getElementById("main");
+  const filtered = questions.filter(q => {
+    if (activeUnit !== 0 && q.u !== activeUnit) return false;
+    if (activeType !== "all" && q.t.toLowerCase() !== activeType) return false;
+    if (searchTerm && !q.q.toLowerCase().includes(searchTerm)) return false;
+    return true;
+  });
+
+  document.getElementById("visCount").textContent = filtered.length;
+
+  if (filtered.length === 0) {
+    main.innerHTML = `<div class="no-results"><div class="emoji">🔍</div><p>No questions match your filter.<br>Try clearing the search or selecting a different unit.</p></div>`;
+    return;
+  }
+
+  // Group by unit for section headers
+  const grouped = {};
+  filtered.forEach(q => {
+    if (!grouped[q.u]) grouped[q.u] = [];
+    grouped[q.u].push(q);
+  });
+
+  let html = "";
+  Object.keys(grouped).sort().forEach(uid => {
+    const unit = getUnit(parseInt(uid));
+    const qs = grouped[uid];
+    html += `
+      <div class="unit-header ${unit.cls}" style="background:${unit.bg}; border-left-color:${unit.color};">
+        <div class="unit-icon" style="background:${unit.color};">${unit.label.replace("Unit ","")}</div>
+        <div>
+          <h2 style="color:${unit.color}">${unit.label}: ${unit.title}</h2>
+          <p style="color:${unit.color}">${qs.length} question${qs.length!==1?"s":""} shown</p>
+        </div>
+        <span class="q-count" style="background:${unit.color}">${qs.length}</span>
+      </div>`;
+
+    qs.forEach(q => {
+      html += `
+        <div class="q-card" id="card-${q.id}" onclick="toggleCard(${q.id})">
+          <div class="q-head">
+            <span class="q-num" style="background:${unit.bg};color:${unit.color}">${q.id}</span>
+            <div class="q-body">
+              <div class="q-tags">
+                <span class="tag ${unit.cls}" style="background:${unit.bg};color:${unit.color}">${unit.label}</span>
+                <span class="tag ${typeClass[q.t]}">${q.t}</span>
+              </div>
+              <p class="q-text">${q.q}</p>
+            </div>
+            <span class="q-chevron">▾</span>
+          </div>
+          <div class="q-detail">
+            <strong style="color:${unit.color}">${unit.label}: ${unit.title}</strong> &nbsp;·&nbsp;
+            Question #${q.id} &nbsp;·&nbsp; Type: ${q.t} &nbsp;·&nbsp;
+            Suitable for a <strong>14-mark descriptive answer</strong> (approx. 300–500 words).
+            <br>
+            <button class="google-ai-btn" data-qid="${q.id}" onclick="googleAISearch(this, event)">
+              <span class="g-icon">✦</span>
+              <span>Search on</span>
+              <span class="ai-badge">Google AI</span>
+            </button>
+          </div>
+        </div>`;
+    });
+  });
+
+  main.innerHTML = html;
+}
+
+function toggleCard(id) {
+  document.getElementById("card-" + id).classList.toggle("open");
+}
+
+function googleAISearch(btn, event) {
+  event.stopPropagation();
+  const qid = parseInt(btn.getAttribute("data-qid"));
+  const q = questions.find(x => x.id === qid);
+  if (!q) return;
+  const query = encodeURIComponent(q.q);
+  const url = "https://www.google.com/search?q=" + query + "&udm=50&aep=10&ntc=1";
+  window.open(url, "_blank");
+}
+
+function filterUnit(uid, btn) {
+  activeUnit = uid;
+  document.querySelectorAll("[data-unit]").forEach(b => {
+    b.classList.remove("active");
+    ["pill-all","pill-u1","pill-u2","pill-u3","pill-u4","pill-u5"].forEach(c => b.classList.remove(c));
+  });
+  // Re-add base class
+  document.querySelectorAll("[data-unit]").forEach(b => {
+    const u = b.getAttribute("data-unit");
+    if (u === "0") b.classList.add("pill-all");
+    else b.classList.add("pill-u" + u);
+  });
+  btn.classList.add("active");
+  render();
+}
+
+function filterType(type, btn) {
+  activeType = type;
+  document.querySelectorAll("[data-type]").forEach(b => {
+    b.classList.remove("active");
+  });
+  btn.classList.add("active");
+  render();
+}
+
+function filterSearch(val) {
+  searchTerm = val.trim().toLowerCase();
+  render();
+}
+
+// Initial render
+render();
+</script>
+</body>
+</html>

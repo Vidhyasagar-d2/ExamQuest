@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Introduction to IoT — 100 Question Bank | AL-803</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: #f5f6fa;
+    color: #1a1a2e;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #0a2540, #1a4a6b, #0d3d5c);
+    color: #fff;
+    padding: 36px 24px 28px;
+    text-align: center;
+  }
+  .header h1 { font-size: 26px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 6px; }
+  .header p  { font-size: 14px; opacity: 0.7; }
+  .badge-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+  .badge {
+    font-size: 11px; font-weight: 600; padding: 4px 12px;
+    border-radius: 20px; border: 1px solid rgba(255,255,255,0.25);
+    color: #fff; background: rgba(255,255,255,0.1);
+    letter-spacing: 0.3px;
+  }
+
+  /* CONTROLS */
+  .controls {
+    background: #fff;
+    padding: 16px 20px;
+    border-bottom: 1px solid #e4e6f0;
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .controls-inner { max-width: 860px; margin: 0 auto; }
+  .filter-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+  .filter-label { font-size: 11px; font-weight: 600; color: #888; text-transform: uppercase; letter-spacing: 0.5px; margin-right: 4px; white-space: nowrap; }
+
+  .pill {
+    font-size: 12px; padding: 5px 13px; border-radius: 20px; cursor: pointer;
+    border: 1px solid #dde0ea; background: #fff; color: #555;
+    transition: all 0.15s; font-weight: 500; white-space: nowrap;
+  }
+  .pill:hover { border-color: #aaa; }
+  .pill.active { color: #fff; border-color: transparent; }
+
+  .pill-u1.active  { background: #1565C0; }
+  .pill-u2.active  { background: #2E7D32; }
+  .pill-u3.active  { background: #6A1B9A; }
+  .pill-u4.active  { background: #C17000; }
+  .pill-u5.active  { background: #00695C; }
+  .pill-all.active { background: #0a2540; }
+  .pill-concept.active     { background: #1565C0; }
+  .pill-application.active { background: #2E7D32; }
+  .pill-analysis.active    { background: #6A1B9A; }
+  .pill-type-all.active    { background: #444; }
+
+  .search-wrap { position: relative; flex: 1; min-width: 200px; }
+  .search-wrap input {
+    width: 100%; padding: 7px 12px 7px 34px;
+    border: 1px solid #dde0ea; border-radius: 20px;
+    font-size: 13px; color: #333; outline: none;
+    transition: border-color 0.15s;
+  }
+  .search-wrap input:focus { border-color: #0a2540; }
+  .search-icon {
+    position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+    color: #aaa; font-size: 15px; pointer-events: none;
+  }
+
+  /* STATS BAR */
+  .stats-bar { max-width: 860px; margin: 0 auto; padding: 12px 20px 4px; }
+  .stats-text { font-size: 13px; color: #888; }
+  .stats-text span { font-weight: 600; color: #0a2540; }
+
+  /* UNIT SECTIONS */
+  .main { max-width: 860px; margin: 0 auto; padding: 8px 20px 40px; }
+
+  .unit-header {
+    display: flex; align-items: center; gap: 10px;
+    margin: 20px 0 10px; padding: 10px 14px;
+    border-radius: 10px; border-left: 4px solid;
+  }
+  .unit-header .unit-icon {
+    width: 34px; height: 34px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 13px; color: #fff; flex-shrink: 0;
+  }
+  .unit-header h2 { font-size: 15px; font-weight: 600; }
+  .unit-header p  { font-size: 12px; opacity: 0.75; margin-top: 1px; }
+  .unit-header .q-count {
+    margin-left: auto; font-size: 12px; font-weight: 600;
+    padding: 3px 10px; border-radius: 12px; color: #fff;
+  }
+
+  /* QUESTION CARD */
+  .q-card {
+    background: #fff; border-radius: 10px; margin-bottom: 8px;
+    border: 1px solid #e8eaf2; overflow: hidden;
+    transition: box-shadow 0.15s, border-color 0.15s;
+  }
+  .q-card:hover { box-shadow: 0 2px 12px rgba(0,0,0,0.07); border-color: #d0d3e8; }
+
+  .q-head {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 12px 14px; cursor: pointer; user-select: none;
+  }
+  .q-num {
+    width: 30px; height: 30px; border-radius: 7px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700; margin-top: 2px;
+  }
+  .q-body { flex: 1; }
+  .q-tags { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 6px; }
+  .tag {
+    font-size: 10px; font-weight: 600; padding: 2px 8px;
+    border-radius: 4px; letter-spacing: 0.2px; text-transform: uppercase;
+  }
+  .q-text { font-size: 14px; line-height: 1.6; color: #2a2a3e; }
+  .q-chevron {
+    font-size: 18px; color: #bbb; flex-shrink: 0; margin-top: 4px;
+    transition: transform 0.2s;
+  }
+  .q-card.open .q-chevron { transform: rotate(180deg); }
+
+  .q-detail {
+    display: none; border-top: 1px solid #f0f2f8;
+    padding: 10px 14px 12px 54px; background: #fafbff;
+    font-size: 13px; line-height: 1.65; color: #666;
+  }
+  .q-card.open .q-detail { display: block; }
+  .q-detail strong { font-weight: 600; }
+
+  /* No results */
+  .no-results {
+    text-align: center; padding: 60px 20px;
+    color: #999; font-size: 14px;
+  }
+  .no-results .emoji { font-size: 40px; margin-bottom: 12px; }
+
+  /* Google AI search button */
+  .google-ai-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #fff; color: #1a73e8;
+    border: 1px solid #dadce0; border-radius: 20px;
+    padding: 6px 14px; font-size: 12px; font-weight: 600;
+    cursor: pointer; text-decoration: none;
+    transition: background 0.15s, box-shadow 0.15s;
+    margin-top: 10px; white-space: nowrap;
+  }
+  .google-ai-btn:hover {
+    background: #f0f4ff; box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+    border-color: #1a73e8;
+  }
+  .google-ai-btn .g-icon { font-size: 14px; }
+  .google-ai-btn .ai-badge {
+    background: linear-gradient(90deg, #4285f4, #0f9d58, #f4b400, #db4437);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text; font-weight: 700; font-size: 11px;
+  }
+
+  /* Print button */
+  .print-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #0a2540; color: #fff; border: none;
+    padding: 8px 18px; border-radius: 20px; font-size: 13px;
+    cursor: pointer; font-weight: 600; margin-top: 12px;
+    transition: background 0.15s;
+  }
+  .print-btn:hover { background: #1a4a6b; }
+
+  /* UNIT color classes */
+  .u1 { color: #1565C0; background: #E3F0FF; border-color: #1565C0; }
+  .u2 { color: #2E7D32; background: #E8F5E9; border-color: #2E7D32; }
+  .u3 { color: #6A1B9A; background: #F3E5F5; border-color: #6A1B9A; }
+  .u4 { color: #C17000; background: #FFF3E0; border-color: #C17000; }
+  .u5 { color: #00695C; background: #E0F2F1; border-color: #00695C; }
+
+  .t-concept     { background: #E3F0FF; color: #1565C0; }
+  .t-application { background: #E8F5E9; color: #2E7D32; }
+  .t-analysis    { background: #F3E5F5; color: #6A1B9A; }
+
+  .footer {
+    text-align: center; padding: 24px; font-size: 12px; color: #aaa;
+    border-top: 1px solid #e8eaf2; background: #fff; margin-top: 20px;
+  }
+
+  @media print {
+    .controls, .print-btn { display: none !important; }
+    .q-detail { display: block !important; }
+    body { background: #fff; }
+    .header { background: #0a2540 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
+  @media (max-width: 600px) {
+    .header h1 { font-size: 20px; }
+    .main { padding: 8px 12px 40px; }
+    .q-text { font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Introduction to IoT — Question Bank</h1>
+  <p>AL-803 (A) &nbsp;·&nbsp; B.Tech. VIII Semester &nbsp;·&nbsp; Examination Pattern: May 2024</p>
+  <div class="badge-row">
+    <span class="badge">100 Questions</span>
+    <span class="badge">5 Units</span>
+    <span class="badge">Concept · Application · Analysis</span>
+    <span class="badge">14-Mark Descriptive Format</span>
+  </div>
+  <button class="print-btn" onclick="window.print()">🖨️ Print / Save as PDF</button>
+</div>
+
+<div class="controls">
+  <div class="controls-inner">
+    <div class="filter-row">
+      <span class="filter-label">Unit</span>
+      <button class="pill pill-all active" data-unit="0" onclick="filterUnit(0, this)">All (100)</button>
+      <button class="pill pill-u1"         data-unit="1" onclick="filterUnit(1, this)">Unit I (20)</button>
+      <button class="pill pill-u2"         data-unit="2" onclick="filterUnit(2, this)">Unit II (20)</button>
+      <button class="pill pill-u3"         data-unit="3" onclick="filterUnit(3, this)">Unit III (20)</button>
+      <button class="pill pill-u4"         data-unit="4" onclick="filterUnit(4, this)">Unit IV (20)</button>
+      <button class="pill pill-u5"         data-unit="5" onclick="filterUnit(5, this)">Unit V (20)</button>
+    </div>
+    <div class="filter-row">
+      <span class="filter-label">Type</span>
+      <button class="pill pill-type-all active"  data-type="all"         onclick="filterType('all', this)">All Types</button>
+      <button class="pill pill-concept"          data-type="concept"     onclick="filterType('concept', this)">Concept</button>
+      <button class="pill pill-application"      data-type="application" onclick="filterType('application', this)">Application</button>
+      <button class="pill pill-analysis"         data-type="analysis"    onclick="filterType('analysis', this)">Analysis</button>
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" placeholder="Search questions…" oninput="filterSearch(this.value)">
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="stats-bar">
+  <p class="stats-text">Showing <span id="visCount">100</span> of 100 questions</p>
+</div>
+
+<div class="main" id="main"></div>
+
+<div class="footer">
+  AL-803 (A) · Introduction to IoT · B.Tech. VIII Semester · May 2024 Examination
+</div>
+
+<script>
+const units = [
+  { id:1, label:"Unit I",   title:"IoT Fundamentals & Architecture",     color:"#1565C0", bg:"#E3F0FF", cls:"u1" },
+  { id:2, label:"Unit II",  title:"Sensors & Actuators",                 color:"#2E7D32", bg:"#E8F5E9", cls:"u2" },
+  { id:3, label:"Unit III", title:"IoT Networking & Communication",      color:"#6A1B9A", bg:"#F3E5F5", cls:"u3" },
+  { id:4, label:"Unit IV",  title:"IoT Protocols",                       color:"#C17000", bg:"#FFF3E0", cls:"u4" },
+  { id:5, label:"Unit V",   title:"IoT Platforms, Analytics & Security", color:"#00695C", bg:"#E0F2F1", cls:"u5" },
+];
+
+const questions = [
+  // ── UNIT I ──────────────────────────────────────────────────────
+  {id:1,  u:1, t:"Concept",     q:"Define IoT (Internet of Things). What are its core characteristics and how does it differ from traditional internet-connected systems?"},
+  {id:2,  u:1, t:"Concept",     q:"Describe the conceptual and architectural framework of IoT. What are the key layers involved and what role does each play?"},
+  {id:3,  u:1, t:"Concept",     q:"What are the components of an IoT ecosystem? Explain how devices, connectivity, data processing, and user interface work together."},
+  {id:4,  u:1, t:"Application", q:"Explain the physical and logical design of an IoT system. What factors must be considered when designing both the hardware and software aspects?"},
+  {id:5,  u:1, t:"Concept",     q:"What are IoT enablers? Identify and explain the key technologies (sensors, connectivity, cloud, analytics, AI) that make IoT possible."},
+  {id:6,  u:1, t:"Application", q:"Discuss five modern-day IoT applications across different domains such as healthcare, agriculture, transportation, and smart cities."},
+  {id:7,  u:1, t:"Concept",     q:"Define M2M (Machine-to-Machine) communication. Explain its architecture and how it enables automated communication between devices."},
+  {id:8,  u:1, t:"Analysis",    q:"Compare IoT and M2M communication. How do they differ in terms of scope, architecture, communication style, and intelligence?"},
+  {id:9,  u:1, t:"Analysis",    q:"Compare IoT and WoT (Web of Things). How does WoT extend IoT using web standards, and what advantages does this integration provide?"},
+  {id:10, u:1, t:"Concept",     q:"Describe the IoT reference architecture. What are its key functional blocks and how do they interact to provide end-to-end IoT services?"},
+  {id:11, u:1, t:"Concept",     q:"What are IoT network configurations? Explain the role and differences between IoT LAN and IoT WAN environments."},
+  {id:12, u:1, t:"Concept",     q:"Define an IoT Node. What types of IoT nodes exist and what are the key functional requirements of each?"},
+  {id:13, u:1, t:"Concept",     q:"What is an IoT Gateway? Explain its role in bridging IoT devices with the internet and describe its key functions including protocol translation and data aggregation."},
+  {id:14, u:1, t:"Concept",     q:"What is an IoT Proxy? How does it differ from an IoT Gateway and what specific use cases require a proxy in an IoT deployment?"},
+  {id:15, u:1, t:"Application", q:"Provide a review of basic microcontrollers used in IoT. What are the typical I/O interfacing requirements for connecting sensors and actuators?"},
+  {id:16, u:1, t:"Analysis",    q:"What are the challenges in designing an IoT reference architecture for a large-scale smart city deployment? Discuss scalability, interoperability, and security aspects."},
+  {id:17, u:1, t:"Application", q:"How does M2M communication form the foundation of IoT systems? Give two real-world examples where M2M is the core enabling technology."},
+  {id:18, u:1, t:"Concept",     q:"What distinguishes a permissioned IoT network from an open one? How does access control in IoT LAN vs WAN affect deployment strategies?"},
+  {id:19, u:1, t:"Analysis",    q:"Critically analyze the evolution from M2M to IoT to WoT. What technological shifts drove this evolution and what new possibilities did each stage unlock?"},
+  {id:20, u:1, t:"Application", q:"Design a basic IoT solution for home automation. Identify the IoT nodes, gateway, LAN/WAN configuration, and the microcontroller platform you would use."},
+
+  // ── UNIT II ─────────────────────────────────────────────────────
+  {id:21, u:2, t:"Concept",     q:"Define a sensor in the context of IoT. What are the basic components of a sensor node and how do they work together to collect and transmit data?"},
+  {id:22, u:2, t:"Analysis",    q:"What are the key challenges faced by a sensor node in an IoT deployment? Discuss energy constraints, communication reliability, and data accuracy issues."},
+  {id:23, u:2, t:"Concept",     q:"Explain the important features of a sensor, including sensitivity, range, accuracy, repeatability, and response time, with examples."},
+  {id:24, u:2, t:"Concept",     q:"What is sensor resolution? How does it affect the quality of data collected in an IoT system? Provide examples with different sensor types."},
+  {id:25, u:2, t:"Concept",     q:"Classify sensors into Analog and Digital types. Explain how each processes physical signals and give two IoT application examples for each class."},
+  {id:26, u:2, t:"Concept",     q:"Discuss the fundamental difference between scalar sensors and vector sensors. Give two examples of each and explain their use in IoT applications."},
+  {id:27, u:2, t:"Concept",     q:"What are the common types of sensors used in IoT? Describe at least five sensor types (temperature, pressure, proximity, accelerometer, light) and their working principles."},
+  {id:28, u:2, t:"Concept",     q:"Explain sensor bias and drift. How do these errors affect the long-term accuracy of IoT sensor systems and how can they be mitigated?"},
+  {id:29, u:2, t:"Concept",     q:"What is hysteresis error in sensors? Explain with an example and describe how it impacts sensor calibration and data reliability."},
+  {id:30, u:2, t:"Concept",     q:"What is quantization error in digital sensors? How does it arise during analog-to-digital conversion and what factors determine its magnitude?"},
+  {id:31, u:2, t:"Concept",     q:"Define an actuator. What role do actuators play in IoT systems, and how do they differ from sensors in terms of function and working principle?"},
+  {id:32, u:2, t:"Concept",     q:"Explain hydraulic actuators. What are their operating principles, advantages, and typical applications in industrial IoT environments?"},
+  {id:33, u:2, t:"Concept",     q:"Describe pneumatic actuators. How do they work, what are their advantages over hydraulic systems, and where are they typically deployed in IoT?"},
+  {id:34, u:2, t:"Concept",     q:"What are electrical actuators? Explain the working of DC motors, stepper motors, and solenoids as actuators in IoT applications."},
+  {id:35, u:2, t:"Concept",     q:"Explain thermal and magnetic actuators. How does thermal expansion or magnetic fields produce mechanical motion in IoT-controlled systems?"},
+  {id:36, u:2, t:"Concept",     q:"What are mechanical actuators? Describe their construction, working principle, and give two IoT use cases where they are preferred."},
+  {id:37, u:2, t:"Concept",     q:"What are soft actuators? How do they differ from rigid actuators and what advantages do they offer in wearable IoT and bio-inspired robotics?"},
+  {id:38, u:2, t:"Application", q:"Compare electrical and pneumatic actuators in terms of energy efficiency and control flexibility for IoT deployments."},
+  {id:39, u:2, t:"Analysis",    q:"For an IoT-based precision agriculture system, which combination of sensors and actuators would you choose? Justify your selection based on technical requirements."},
+  {id:40, u:2, t:"Analysis",    q:"Analyze the impact of hysteresis error, bias, and drift on a temperature monitoring IoT system in a pharmaceutical cold chain. How would you design around these errors?"},
+
+  // ── UNIT III ────────────────────────────────────────────────────
+  {id:41, u:3, t:"Concept",     q:"Describe the basics of IoT networking. What are the primary IoT components and how do they interconnect to form a complete IoT system?"},
+  {id:42, u:3, t:"Concept",     q:"What are the functional components of IoT? Explain each component — sensing, connectivity, data processing, and user interface — with their roles."},
+  {id:43, u:3, t:"Concept",     q:"Explain the IoT service-oriented architecture (SOA). How does SOA enable modular, interoperable IoT deployments?"},
+  {id:44, u:3, t:"Analysis",    q:"What are the major challenges in IoT deployments? Discuss interoperability, scalability, security, power management, and standardization issues."},
+  {id:45, u:3, t:"Concept",     q:"What is 6LoWPAN? How does it adapt IPv6 for low-power, lossy wireless networks and what role does it play in enabling IP-based IoT?"},
+  {id:46, u:3, t:"Concept",     q:"Describe the IEEE 802.15.4 standard. What are its key features, frequency bands, and why is it the foundation for low-power IoT communication?"},
+  {id:47, u:3, t:"Concept",     q:"What is ZigBee? Explain its types (ZigBee Pro, ZigBee RF4CE, ZigBee IP) and typical IoT applications such as home automation and smart metering."},
+  {id:48, u:3, t:"Application", q:"What are the features of RFID technology? How does it work and in what IoT applications is it most effectively deployed?"},
+  {id:49, u:3, t:"Application", q:"Explain the working principle of RFID. Describe the reader-tag communication process and differentiate between passive, active, and semi-passive RFID tags."},
+  {id:50, u:3, t:"Application", q:"Describe key applications of RFID in IoT: supply chain management, asset tracking, access control, and healthcare. What advantages does RFID offer in each?"},
+  {id:51, u:3, t:"Concept",     q:"What is NFC (Near Field Communication)? How does it differ from RFID and other wireless communication technologies like Bluetooth and Wi-Fi in IoT contexts?"},
+  {id:52, u:3, t:"Application", q:"How does Bluetooth (classic and BLE) function as an IoT communication technology? Compare it with Wi-Fi in terms of range, power, and throughput for IoT use cases."},
+  {id:53, u:3, t:"Concept",     q:"What are Wireless Sensor Networks (WSN)? Explain their architecture, key characteristics, and how they serve as the sensing backbone of IoT."},
+  {id:54, u:3, t:"Application", q:"Describe the major applications of Wireless Sensor Networks in IoT: environmental monitoring, smart agriculture, disaster management, and industrial automation."},
+  {id:55, u:3, t:"Analysis",    q:"Compare 6LoWPAN, ZigBee, and Bluetooth Low Energy (BLE) as IoT networking technologies. Which would you choose for a large-scale industrial IoT deployment and why?"},
+  {id:56, u:3, t:"Analysis",    q:"Evaluate the role of IEEE 802.15.4 in forming the physical and MAC layer for ZigBee and 6LoWPAN. What limitations does it impose?"},
+  {id:57, u:3, t:"Application", q:"Explain how NFC enables contactless payment and data sharing in IoT. Describe the three NFC operating modes: reader/writer, peer-to-peer, and card emulation."},
+  {id:58, u:3, t:"Analysis",    q:"Analyze the security vulnerabilities in RFID systems. What attacks are possible and how can they be mitigated in an IoT supply chain application?"},
+  {id:59, u:3, t:"Concept",     q:"What is the relationship between WSN and IoT? How has the evolution of WSN enabled modern IoT deployments at scale?"},
+  {id:60, u:3, t:"Analysis",    q:"Compare the IoT service-oriented architecture with a layered IoT architecture. What are the trade-offs in terms of flexibility, performance, and ease of deployment?"},
+
+  // ── UNIT IV ─────────────────────────────────────────────────────
+  {id:61, u:4, t:"Concept",     q:"What is MQTT (Message Queuing Telemetry Transport)? Explain its publish-subscribe model and why it is well-suited for IoT communication."},
+  {id:62, u:4, t:"Concept",     q:"Describe the methods and components of MQTT. What are the roles of the broker, publisher, and subscriber, and what MQTT methods (CONNECT, PUBLISH, SUBSCRIBE, etc.) are used?"},
+  {id:63, u:4, t:"Application", q:"Explain MQTT communication in detail including Quality of Service (QoS) levels (0, 1, 2). How does QoS affect message delivery guarantees in IoT?"},
+  {id:64, u:4, t:"Application", q:"What are MQTT topics? How are they structured and how does topic-based filtering enable efficient message routing in large-scale IoT deployments?"},
+  {id:65, u:4, t:"Application", q:"Describe the primary applications of MQTT in IoT: smart home, industrial monitoring, vehicle tracking, and healthcare. What makes it suitable for each?"},
+  {id:66, u:4, t:"Concept",     q:"What is SMQTT (Secure MQTT)? How does it enhance MQTT with security features, and what encryption and authentication mechanisms does it use?"},
+  {id:67, u:4, t:"Concept",     q:"What is CoAP (Constrained Application Protocol)? How was it designed for resource-constrained IoT devices and how does it relate to HTTP?"},
+  {id:68, u:4, t:"Concept",     q:"Explain the four CoAP message types: CON (Confirmable), NON (Non-Confirmable), ACK (Acknowledgement), and RST (Reset). When is each used?"},
+  {id:69, u:4, t:"Application", q:"Describe the CoAP Request-Response model. How does it implement RESTful communication over UDP and what are its advantages over HTTP for IoT?"},
+  {id:70, u:4, t:"Application", q:"Describe the role of CoAP ACK and RST messages in managing message delivery and error handling in IoT environments."},
+  {id:71, u:4, t:"Concept",     q:"What is XMPP (Extensible Messaging and Presence Protocol)? What are its key features and how is it used in IoT for real-time communication?"},
+  {id:72, u:4, t:"Concept",     q:"What is AMQP (Advanced Message Queuing Protocol)? Describe its key features, components (broker, exchange, queue, binding), and reliability guarantees."},
+  {id:73, u:4, t:"Application", q:"List and describe the main AMQP frame types used for communication in IoT environments. How do they enable reliable message delivery?"},
+  {id:74, u:4, t:"Analysis",    q:"Compare MQTT and CoAP as IoT communication protocols. Discuss differences in transport layer, messaging model, overhead, and best-fit use cases."},
+  {id:75, u:4, t:"Analysis",    q:"Compare MQTT, CoAP, and AMQP as IoT messaging protocols. Which is most suitable for constrained devices, enterprise IoT, and real-time applications respectively?"},
+  {id:76, u:4, t:"Application", q:"What are the primary components of an MQTT-based communication system in IoT? Describe the end-to-end message flow from a sensor to a cloud dashboard."},
+  {id:77, u:4, t:"Analysis",    q:"Analyze the security limitations of standard MQTT and CoAP. How does SMQTT and DTLS (for CoAP) address these vulnerabilities?"},
+  {id:78, u:4, t:"Application", q:"Explain how AMQP is used in enterprise IoT deployments. What advantages does it offer over MQTT for back-end message brokering?"},
+  {id:79, u:4, t:"Concept",     q:"Explain MQTT's Last Will and Testament (LWT) feature. How does it help IoT systems detect and respond to unexpected client disconnections?"},
+  {id:80, u:4, t:"Analysis",    q:"For an industrial IoT system requiring guaranteed message delivery and audit logging, which protocol — MQTT, CoAP, or AMQP — would you select and why?"},
+
+  // ── UNIT V ──────────────────────────────────────────────────────
+  {id:81, u:5, t:"Concept",     q:"What are IoT platforms? Describe the key functions of an IoT platform including device management, connectivity, data storage, and analytics."},
+  {id:82, u:5, t:"Application", q:"Describe the Arduino platform for IoT. What are its hardware capabilities, programming environment, and how is it used for rapid IoT prototyping?"},
+  {id:83, u:5, t:"Application", q:"Describe the connectivity options available on a Raspberry Pi board for interfacing with sensors, actuators, and networks in IoT setups."},
+  {id:84, u:5, t:"Application", q:"Explain the smart home automation system in an IoT context. What components, protocols, and platforms are involved in building one?"},
+  {id:85, u:5, t:"Application", q:"Compare Arduino and Raspberry Pi as IoT platforms. What are the hardware differences, programming models, and suitable use cases for each?"},
+  {id:86, u:5, t:"Concept",     q:"What are other notable IoT platforms beyond Arduino and Raspberry Pi? Describe at least three platforms (e.g., ESP32, BeagleBone, NVIDIA Jetson) and their target applications."},
+  {id:87, u:5, t:"Concept",     q:"What is data analytics for IoT? Explain the types of analytics (descriptive, diagnostic, predictive, prescriptive) and their relevance to IoT data streams."},
+  {id:88, u:5, t:"Concept",     q:"What is cloud computing for IoT? Explain how cloud storage models (IaaS, PaaS, SaaS) are used to store and process IoT-generated data."},
+  {id:89, u:5, t:"Application", q:"Describe cloud communication APIs used in IoT. How do REST APIs, WebSockets, and streaming APIs enable IoT devices to interact with cloud services?"},
+  {id:90, u:5, t:"Analysis",    q:"What are the major attacks in IoT systems? Describe at least four attack types: DoS/DDoS, man-in-the-middle, replay attacks, and firmware exploitation."},
+  {id:91, u:5, t:"Application", q:"What is vulnerability analysis in IoT? Describe the steps and tools used to identify and remediate security weaknesses in an IoT deployment."},
+  {id:92, u:5, t:"Application", q:"Explain the IoT case study of a Smart Home system. Describe the devices, communication protocols, cloud platform, and user interface involved."},
+  {id:93, u:5, t:"Application", q:"Explain the IoT case study of Smart Farming. How are sensors, actuators, connectivity, and cloud analytics used to optimize crop yield and resource usage?"},
+  {id:94, u:5, t:"Analysis",    q:"What are the components of IoT ecosystems? Analyze how each component — devices, gateways, networks, platforms, and applications — contributes to overall system value."},
+  {id:95, u:5, t:"Analysis",    q:"Critically evaluate the role of edge computing versus cloud computing for IoT data analytics. When should processing happen at the edge versus in the cloud?"},
+  {id:96, u:5, t:"Concept",     q:"What is fog computing in the context of IoT? How does it differ from edge and cloud computing and what latency advantages does it offer?"},
+  {id:97, u:5, t:"Analysis",    q:"Analyze the security challenges in a smart city IoT deployment. How would you design a multi-layered security architecture to protect against IoT attacks?"},
+  {id:98, u:5, t:"Application", q:"Describe a blockchain-integrated IoT use case for supply chain management. How does blockchain address trust, transparency, and security issues in IoT data?"},
+  {id:99, u:5, t:"Analysis",    q:"What are the key challenges in developing and deploying production-grade IoT applications? Discuss issues of interoperability, power management, real-time processing, and OTA updates."},
+  {id:100,u:5, t:"Analysis",    q:"Write short notes on: (a) Components of IoT ecosystems, (b) Sensor types and their classification, (c) IoT challenges in large-scale deployments, (d) Attacks in IoT systems and mitigation strategies."},
+];
+
+const typeClass = { Concept:"t-concept", Application:"t-application", Analysis:"t-analysis" };
+
+let activeUnit = 0, activeType = "all", searchTerm = "";
+
+function getUnit(id) { return units.find(u => u.id === id); }
+
+function render() {
+  const main = document.getElementById("main");
+  const filtered = questions.filter(q => {
+    if (activeUnit !== 0 && q.u !== activeUnit) return false;
+    if (activeType !== "all" && q.t.toLowerCase() !== activeType) return false;
+    if (searchTerm && !q.q.toLowerCase().includes(searchTerm)) return false;
+    return true;
+  });
+
+  document.getElementById("visCount").textContent = filtered.length;
+
+  if (filtered.length === 0) {
+    main.innerHTML = `<div class="no-results"><div class="emoji">🔍</div><p>No questions match your filter.<br>Try clearing the search or selecting a different unit.</p></div>`;
+    return;
+  }
+
+  const grouped = {};
+  filtered.forEach(q => {
+    if (!grouped[q.u]) grouped[q.u] = [];
+    grouped[q.u].push(q);
+  });
+
+  let html = "";
+  Object.keys(grouped).sort().forEach(uid => {
+    const unit = getUnit(parseInt(uid));
+    const qs = grouped[uid];
+    html += `
+      <div class="unit-header ${unit.cls}" style="background:${unit.bg}; border-left-color:${unit.color};">
+        <div class="unit-icon" style="background:${unit.color};">${unit.label.replace("Unit ","")}</div>
+        <div>
+          <h2 style="color:${unit.color}">${unit.label}: ${unit.title}</h2>
+          <p style="color:${unit.color}">${qs.length} question${qs.length!==1?"s":""} shown</p>
+        </div>
+        <span class="q-count" style="background:${unit.color}">${qs.length}</span>
+      </div>`;
+
+    qs.forEach(q => {
+      html += `
+        <div class="q-card" id="card-${q.id}" onclick="toggleCard(${q.id})">
+          <div class="q-head">
+            <span class="q-num" style="background:${unit.bg};color:${unit.color}">${q.id}</span>
+            <div class="q-body">
+              <div class="q-tags">
+                <span class="tag ${unit.cls}" style="background:${unit.bg};color:${unit.color}">${unit.label}</span>
+                <span class="tag ${typeClass[q.t]}">${q.t}</span>
+              </div>
+              <p class="q-text">${q.q}</p>
+            </div>
+            <span class="q-chevron">▾</span>
+          </div>
+          <div class="q-detail">
+            <strong style="color:${unit.color}">${unit.label}: ${unit.title}</strong> &nbsp;·&nbsp;
+            Question #${q.id} &nbsp;·&nbsp; Type: ${q.t} &nbsp;·&nbsp;
+            Suitable for a <strong>14-mark descriptive answer</strong> (approx. 300–500 words).
+            <br>
+            <button class="google-ai-btn" data-qid="${q.id}" onclick="googleAISearch(this, event)">
+              <span class="g-icon">✦</span>
+              <span>Search on</span>
+              <span class="ai-badge">Google AI</span>
+            </button>
+          </div>
+        </div>`;
+    });
+  });
+
+  main.innerHTML = html;
+}
+
+function toggleCard(id) {
+  document.getElementById("card-" + id).classList.toggle("open");
+}
+
+function googleAISearch(btn, event) {
+  event.stopPropagation();
+  const qid = parseInt(btn.getAttribute("data-qid"));
+  const q = questions.find(x => x.id === qid);
+  if (!q) return;
+  const query = encodeURIComponent(q.q);
+  const url = "https://www.google.com/search?q=" + query + "&udm=50&aep=10&ntc=1";
+  window.open(url, "_blank");
+}
+
+function filterUnit(uid, btn) {
+  activeUnit = uid;
+  document.querySelectorAll("[data-unit]").forEach(b => {
+    b.classList.remove("active");
+    ["pill-all","pill-u1","pill-u2","pill-u3","pill-u4","pill-u5"].forEach(c => b.classList.remove(c));
+  });
+  document.querySelectorAll("[data-unit]").forEach(b => {
+    const u = b.getAttribute("data-unit");
+    if (u === "0") b.classList.add("pill-all");
+    else b.classList.add("pill-u" + u);
+  });
+  btn.classList.add("active");
+  render();
+}
+
+function filterType(type, btn) {
+  activeType = type;
+  document.querySelectorAll("[data-type]").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  render();
+}
+
+function filterSearch(val) {
+  searchTerm = val.trim().toLowerCase();
+  render();
+}
+
+render();
+</script>
+</body>
+</html>
